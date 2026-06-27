@@ -1,0 +1,945 @@
+/* ================= SPACE THEME ================= */
+/* Space-only overrides. Library theme is untouched. */
+
+html[data-theme="space"] {
+  --color-bg: #07111F;
+  --color-bg-card: rgba(12, 24, 43, 0.78);
+  --color-bg-subtle: rgba(255,255,255,0.075);
+  --color-border: rgba(203, 219, 245, 0.16);
+  --color-border-hover: rgba(244, 205, 121, 0.48);
+
+  --color-text-primary: #F8F2E6;
+  --color-text-secondary: #C9D5E6;
+  --color-text-muted: #8FA3BC;
+
+  --color-accent: #F4CD79;
+  --color-accent-hover: #FFE29B;
+  --color-accent-light: rgba(244, 205, 121, 0.14);
+
+  --color-success: #9FE6C0;
+  --color-warning: #F4CD79;
+  --color-danger: #FF9D9D;
+  --color-info: #9DC4FF;
+
+  --color-success-bg: rgba(70, 190, 135, 0.16);
+  --color-warning-bg: rgba(244, 205, 121, 0.16);
+  --color-danger-bg: rgba(255, 110, 110, 0.16);
+  --color-info-bg: rgba(105, 160, 255, 0.16);
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.22);
+  --shadow-md: 0 12px 34px rgba(0,0,0,0.28);
+  --shadow-lg: 0 24px 70px rgba(0,0,0,0.34);
+  --shadow-hover: 0 28px 80px rgba(0,0,0,0.42);
+}
+
+body.space-theme {
+  background:
+    radial-gradient(circle at 18% 14%, rgba(58, 111, 177, 0.25), transparent 30%),
+    radial-gradient(circle at 82% 20%, rgba(244, 205, 121, 0.16), transparent 28%),
+    linear-gradient(145deg, #030713 0%, #07111F 48%, #0C1830 100%) !important;
+  color: var(--color-text-primary);
+}
+
+body.space-theme .home-page,
+body.space-theme .member-shell,
+body.space-theme .admin-shell,
+body.space-theme .login-page,
+body.space-theme .register-page {
+  position: relative;
+  z-index: 1;
+}
+
+/* ================= SPACE BACKDROP ================= */
+
+.space-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(47, 108, 190, 0.20), transparent 30%),
+    radial-gradient(circle at 82% 16%, rgba(244, 205, 121, 0.12), transparent 26%),
+    linear-gradient(145deg, #030713 0%, #07111F 50%, #0C1830 100%);
+}
+
+.space-stars {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+  animation: starsBlink 4s ease-in-out infinite alternate, starDrift 46s linear infinite;
+}
+
+.stars-layer-one {
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.95) 1px, transparent 1.7px),
+    radial-gradient(circle, rgba(244,205,121,0.85) 1px, transparent 1.7px);
+  background-size: 90px 90px, 150px 150px;
+  background-position: 12px 18px, 48px 66px;
+  opacity: 0.42;
+}
+
+.stars-layer-two {
+  background-image:
+    radial-gradient(circle, rgba(170,205,255,0.82) 1px, transparent 1.7px),
+    radial-gradient(circle, rgba(255,255,255,0.72) 1px, transparent 1.7px);
+  background-size: 130px 130px, 210px 210px;
+  background-position: 30px 90px, 120px 40px;
+  opacity: 0.28;
+  animation-duration: 5.4s, 62s;
+}
+
+.stars-layer-three {
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.6) 1px, transparent 1.5px);
+  background-size: 260px 260px;
+  background-position: 180px 130px;
+  opacity: 0.18;
+  animation-duration: 7s, 82s;
+}
+
+.space-drift-planet,
+.space-asteroid {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+.space-drift-planet {
+  border-radius: 50%;
+  box-shadow:
+    0 0 26px rgba(157,196,255,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.4);
+  opacity: 0.62;
+  animation: planetFloat linear infinite;
+}
+
+.drift-planet-one {
+  width: 42px;
+  height: 42px;
+  left: 8%;
+  top: 72%;
+  background:
+    radial-gradient(circle at 65% 35%, rgba(159,230,192,0.85) 0 18%, transparent 19%),
+    linear-gradient(135deg, #3D8DD8, #102C66);
+  animation-duration: 44s;
+}
+
+.drift-planet-two {
+  width: 28px;
+  height: 28px;
+  left: 72%;
+  top: 34%;
+  background: linear-gradient(135deg, #E4C884, #7B4E2E);
+  animation-duration: 58s;
+  animation-delay: -16s;
+}
+
+.drift-planet-three {
+  width: 34px;
+  height: 34px;
+  left: 38%;
+  top: 88%;
+  background: linear-gradient(135deg, #D9794A, #50223E);
+  animation-duration: 51s;
+  animation-delay: -28s;
+}
+
+.space-asteroid {
+  width: 16px;
+  height: 10px;
+  border-radius: 70% 45% 65% 40%;
+  background: linear-gradient(135deg, #D9C6A3, #7A6A5A 62%, #3C3941);
+  box-shadow:
+    0 0 16px rgba(244,205,121,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.42);
+  opacity: 0.72;
+  animation: asteroidPass linear infinite;
+}
+
+.asteroid-one {
+  left: -12%;
+  top: 22%;
+  animation-duration: 21s;
+}
+
+.asteroid-two {
+  left: -18%;
+  top: 58%;
+  width: 22px;
+  height: 13px;
+  animation-duration: 28s;
+  animation-delay: -9s;
+}
+
+.asteroid-three {
+  left: -14%;
+  top: 78%;
+  width: 12px;
+  height: 8px;
+  animation-duration: 25s;
+  animation-delay: -17s;
+}
+
+.asteroid-four {
+  left: -20%;
+  top: 42%;
+  width: 18px;
+  height: 11px;
+  animation-duration: 34s;
+  animation-delay: -24s;
+}
+
+/* ================= HOME SPACE SOLAR SYSTEM ================= */
+
+body.space-theme .home-space-system {
+  position: absolute;
+  width: min(760px, 92vw);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  display: block !important;
+  transform: translate(-50%, -50%);
+  opacity: 0.74;
+  pointer-events: none;
+  z-index: 2;
+}
+
+body.space-theme .home-space-sun {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 72px;
+  height: 72px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 35%, #FFF8C9 0%, #F4CD79 34%, #D68A28 68%, #8A3D12 100%);
+  box-shadow:
+    0 0 48px rgba(244,205,121,0.72),
+    0 0 128px rgba(244,205,121,0.34);
+}
+
+body.space-theme .home-space-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px solid rgba(203,219,245,0.22);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: planetRevolve linear infinite;
+}
+
+body.space-theme .home-orbit-mercury {
+  width: 120px;
+  height: 120px;
+  animation-duration: 9s;
+}
+
+body.space-theme .home-orbit-venus {
+  width: 190px;
+  height: 190px;
+  animation-duration: 15s;
+  animation-direction: reverse;
+}
+
+body.space-theme .home-orbit-earth {
+  width: 275px;
+  height: 275px;
+  animation-duration: 22s;
+}
+
+body.space-theme .home-orbit-mars {
+  width: 370px;
+  height: 370px;
+  animation-duration: 30s;
+  animation-direction: reverse;
+}
+
+body.space-theme .home-orbit-jupiter {
+  width: 505px;
+  height: 505px;
+  animation-duration: 42s;
+}
+
+body.space-theme .home-orbit-saturn {
+  width: 650px;
+  height: 650px;
+  animation-duration: 58s;
+  animation-direction: reverse;
+}
+
+body.space-theme .home-space-planet {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  top: 50%;
+  right: -8px;
+  transform: translateY(-50%);
+  box-shadow:
+    0 0 18px rgba(255,255,255,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.45);
+}
+
+body.space-theme .home-mercury {
+  width: 8px;
+  height: 8px;
+  background: #AFA59B;
+}
+
+body.space-theme .home-venus {
+  width: 13px;
+  height: 13px;
+  background: linear-gradient(135deg, #E2B86F, #8E5F2F);
+}
+
+body.space-theme .home-earth {
+  width: 17px;
+  height: 17px;
+  background:
+    radial-gradient(circle at 65% 38%, #8ED0A9 0 18%, transparent 19%),
+    radial-gradient(circle at 35% 60%, #7BC495 0 20%, transparent 21%),
+    linear-gradient(135deg, #3D8DD8, #0C4D83);
+}
+
+body.space-theme .home-mars {
+  width: 13px;
+  height: 13px;
+  background: linear-gradient(135deg, #D9794A, #8D3320);
+}
+
+body.space-theme .home-jupiter {
+  width: 29px;
+  height: 29px;
+  right: -14px;
+  background:
+    linear-gradient(180deg, #D8B083 0 20%, #9D6D43 21% 38%, #E8C59B 39% 58%, #7B4E2E 59% 76%, #C99762 77%);
+}
+
+body.space-theme .home-saturn {
+  width: 27px;
+  height: 27px;
+  right: -13px;
+  background: linear-gradient(135deg, #E4C884, #9E7A44);
+}
+
+body.space-theme .home-saturn i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 50px;
+  height: 12px;
+  transform: translate(-50%, -50%) rotate(-18deg);
+  border: 2px solid rgba(238,216,160,0.75);
+  border-radius: 50%;
+}
+
+/* ================= SPACE THEME GLOBAL OVERRIDES ================= */
+
+body.space-theme .home-page,
+body.space-theme .home-hero,
+body.space-theme .home-footer,
+body.space-theme .member-shell,
+body.space-theme .admin-shell,
+body.space-theme .login-page,
+body.space-theme .register-page {
+  background: transparent !important;
+}
+
+body.space-theme .solar-system,
+body.space-theme .member-bg,
+body.space-theme .admin-bg,
+body.space-theme .hero-shelf-lines {
+  display: none !important;
+}
+
+body.space-theme .home-hero::after {
+  display: block;
+}
+
+body.space-theme .home-library-scene {
+  display: none !important;
+}
+
+body.space-theme h1,
+body.space-theme h2,
+body.space-theme h3,
+body.space-theme h4,
+body.space-theme h5,
+body.space-theme .hero-title,
+body.space-theme .home-brand span,
+body.space-theme .public-brand span,
+body.space-theme .member-brand span,
+body.space-theme .admin-brand span,
+body.space-theme .footer-brand,
+body.space-theme .register-header h2,
+body.space-theme .login-header h2 {
+  color: var(--color-text-primary) !important;
+  text-shadow:
+    0 0 24px rgba(157,196,255,0.12),
+    0 18px 54px rgba(0,0,0,0.38) !important;
+}
+
+body.space-theme p,
+body.space-theme label,
+body.space-theme .hero-subtitle,
+body.space-theme .section-kicker,
+body.space-theme .admin-kicker,
+body.space-theme .dashboard-kicker,
+body.space-theme .admin-monitoring-kicker,
+body.space-theme .stat-label,
+body.space-theme .admin-stat-label,
+body.space-theme .admin-quick-card span,
+body.space-theme .quick-card span {
+  color: var(--color-text-secondary) !important;
+}
+
+body.space-theme .home-navbar,
+body.space-theme .public-nav,
+body.space-theme .member-nav,
+body.space-theme .admin-nav {
+  background: rgba(5, 10, 20, 0.74) !important;
+  border-bottom-color: rgba(203,219,245,0.16) !important;
+  backdrop-filter: blur(22px);
+}
+
+body.space-theme .card,
+body.space-theme .member-card,
+body.space-theme .admin-card,
+body.space-theme .login-card,
+body.space-theme .register-card,
+body.space-theme .home-search,
+body.space-theme .table-wrapper,
+body.space-theme .top-rated-card,
+body.space-theme .public-user-dropdown,
+body.space-theme .home-user-dropdown,
+body.space-theme .member-dropdown,
+body.space-theme .admin-dropdown-menu,
+body.space-theme .admin-user-dropdown,
+body.space-theme .admin-library-dropdown,
+body.space-theme .category-menu {
+  background: rgba(12, 24, 43, 0.78) !important;
+  border-color: rgba(203,219,245,0.16) !important;
+  color: var(--color-text-primary) !important;
+  box-shadow:
+    0 24px 70px rgba(0,0,0,0.36),
+    inset 0 1px 0 rgba(255,255,255,0.08) !important;
+  backdrop-filter: blur(18px);
+}
+
+body.space-theme .table th {
+  background: rgba(255,255,255,0.055) !important;
+  color: var(--color-text-muted) !important;
+  border-bottom-color: rgba(203,219,245,0.14) !important;
+}
+
+body.space-theme .table td {
+  color: var(--color-text-secondary) !important;
+  border-bottom-color: rgba(203,219,245,0.12) !important;
+}
+
+body.space-theme .table tbody tr:hover td {
+  background: rgba(255,255,255,0.045) !important;
+}
+
+body.space-theme input,
+body.space-theme textarea,
+body.space-theme select,
+body.space-theme .input-field,
+body.space-theme .select-field,
+body.space-theme .home-search-input,
+body.space-theme .category-trigger,
+body.space-theme .login-field input,
+body.space-theme .register-field input {
+  background: rgba(255,255,255,0.075) !important;
+  border-color: rgba(203,219,245,0.16) !important;
+  color: var(--color-text-primary) !important;
+}
+
+body.space-theme input::placeholder,
+body.space-theme textarea::placeholder {
+  color: rgba(201,213,230,0.62) !important;
+}
+
+body.space-theme .btn-primary,
+body.space-theme .login-submit,
+body.space-theme .register-submit,
+body.space-theme .dashboard-hero-action,
+body.space-theme .admin-hero-action,
+body.space-theme .admin-library-button,
+body.space-theme .search-btn {
+  background: linear-gradient(135deg, #F4CD79, #B98B35) !important;
+  color: #07111F !important;
+  font-weight: 900;
+  box-shadow: 0 18px 46px rgba(244,205,121,0.22) !important;
+}
+
+body.space-theme .btn-primary:hover,
+body.space-theme .login-submit:hover,
+body.space-theme .register-submit:hover {
+  background: linear-gradient(135deg, #FFE29B, #C99B44) !important;
+}
+
+body.space-theme .btn-ghost,
+body.space-theme .btn-outline,
+body.space-theme .public-nav-link,
+body.space-theme .member-nav-pill,
+body.space-theme .admin-nav-pill,
+body.space-theme .admin-dropdown-trigger,
+body.space-theme .home-nav-btn,
+body.space-theme .public-action-btn {
+  color: var(--color-text-secondary) !important;
+}
+
+body.space-theme .btn-ghost:hover,
+body.space-theme .btn-outline:hover,
+body.space-theme .public-nav-link:hover,
+body.space-theme .member-nav-pill:hover,
+body.space-theme .member-nav-pill.active,
+body.space-theme .admin-nav-pill:hover,
+body.space-theme .admin-nav-pill.active,
+body.space-theme .admin-dropdown-trigger:hover,
+body.space-theme .admin-dropdown-trigger.active,
+body.space-theme .admin-dropdown-trigger.open {
+  color: var(--color-text-primary) !important;
+  background: rgba(255,255,255,0.075) !important;
+  border-color: rgba(203,219,245,0.16) !important;
+}
+
+body.space-theme .home-brand-icon,
+body.space-theme .public-brand-icon,
+body.space-theme .member-brand-icon,
+body.space-theme .admin-brand-icon,
+body.space-theme .login-icon,
+body.space-theme .register-icon,
+body.space-theme .member-empty-icon,
+body.space-theme .borrowed-empty-icon,
+body.space-theme .admin-empty-state > div,
+body.space-theme .top-rated-cover,
+body.space-theme .stat-icon,
+body.space-theme .quick-icon,
+body.space-theme .admin-quick-icon,
+body.space-theme .admin-stat-icon,
+body.space-theme .monitoring-icon,
+body.space-theme .monitoring-pulse,
+body.space-theme .footer-icon {
+  background: linear-gradient(135deg, #F4CD79, #294D9B) !important;
+  color: #07111F !important;
+  border-color: rgba(244,205,121,0.28) !important;
+  box-shadow: 0 18px 44px rgba(0,0,0,0.34) !important;
+}
+
+body.space-theme .badge,
+body.space-theme .member-warm-badge,
+body.space-theme .admin-warm-badge {
+  background: rgba(244,205,121,0.14) !important;
+  color: #F8D88F !important;
+  border: 1px solid rgba(244,205,121,0.26) !important;
+}
+
+body.space-theme .badge-danger,
+body.space-theme .btn-danger {
+  background: rgba(255,110,110,0.16) !important;
+  color: #FFB4B4 !important;
+  border-color: rgba(255,110,110,0.28) !important;
+}
+
+body.space-theme .home-user-button,
+body.space-theme .public-user-button,
+body.space-theme .member-user-button,
+body.space-theme .admin-user-button {
+  background: rgba(12,24,43,0.72) !important;
+  border-color: rgba(203,219,245,0.16) !important;
+  color: var(--color-text-primary) !important;
+}
+
+body.space-theme .home-user-button span,
+body.space-theme .public-user-button span,
+body.space-theme .member-avatar,
+body.space-theme .admin-avatar {
+  background: linear-gradient(135deg, #F4CD79, #B98B35) !important;
+  color: #07111F !important;
+}
+
+body.space-theme .footer-credit,
+body.space-theme .admin-hero-summary,
+body.space-theme .fine-summary {
+  background: rgba(12,24,43,0.68) !important;
+  border-color: rgba(203,219,245,0.16) !important;
+}
+
+body.space-theme a {
+  color: inherit;
+}
+
+body.space-theme .theme-toggle {
+  background: rgba(12,24,43,0.82);
+  border-color: rgba(244,205,121,0.26);
+  color: #F8F2E6;
+}
+
+body.space-theme .theme-toggle-icon {
+  background: linear-gradient(135deg, #F4CD79, #B98B35);
+  color: #07111F;
+}
+
+/* ================= SPACE ANIMATIONS ================= */
+
+@keyframes planetRevolve {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes starsBlink {
+  from {
+    opacity: 0.18;
+  }
+
+  to {
+    opacity: 0.64;
+  }
+}
+
+@keyframes starDrift {
+  from {
+    background-position: 12px 18px, 48px 66px;
+  }
+
+  to {
+    background-position: 220px 180px, 300px 240px;
+  }
+}
+
+@keyframes asteroidPass {
+  from {
+    transform: translate3d(-8vw, 0, 0) rotate(12deg);
+  }
+
+  to {
+    transform: translate3d(128vw, -26vh, 0) rotate(372deg);
+  }
+}
+
+@keyframes planetFloat {
+  from {
+    transform: translate3d(-12vw, 0, 0) rotate(0deg);
+  }
+
+  to {
+    transform: translate3d(34vw, -18vh, 0) rotate(360deg);
+  }
+}
+
+@media (max-width: 900px) {
+  body.space-theme .home-space-system {
+    width: 560px;
+    opacity: 0.42;
+  }
+
+  body.space-theme .home-orbit-jupiter {
+    width: 430px;
+    height: 430px;
+  }
+
+  body.space-theme .home-orbit-saturn {
+    width: 540px;
+    height: 540px;
+  }
+}
+/* ================= SPACE THEME PROFESSIONAL POLISH ================= */
+
+body.space-theme {
+  background:
+    radial-gradient(circle at 18% 16%, rgba(55, 116, 202, 0.22), transparent 28%),
+    radial-gradient(circle at 78% 18%, rgba(244, 205, 121, 0.12), transparent 24%),
+    radial-gradient(circle at 52% 72%, rgba(118, 82, 190, 0.13), transparent 34%),
+    linear-gradient(145deg, #030713 0%, #07111f 48%, #0b1730 100%) !important;
+}
+
+.space-backdrop {
+  background:
+    radial-gradient(circle at 22% 18%, rgba(64, 127, 220, 0.20), transparent 30%),
+    radial-gradient(circle at 82% 16%, rgba(244, 205, 121, 0.11), transparent 25%),
+    radial-gradient(circle at 48% 62%, rgba(129, 86, 201, 0.14), transparent 38%),
+    radial-gradient(circle at 62% 46%, rgba(82, 190, 160, 0.08), transparent 32%),
+    linear-gradient(145deg, #030713 0%, #07111f 52%, #0c1830 100%);
+}
+
+body.space-theme .home-space-system::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(244, 205, 121, 0.14), transparent 34%),
+    radial-gradient(circle at 42% 58%, rgba(92, 154, 255, 0.14), transparent 42%),
+    radial-gradient(circle at 62% 42%, rgba(141, 96, 214, 0.10), transparent 45%);
+  filter: blur(24px);
+  opacity: 0.8;
+  animation: nebulaBreathe 12s ease-in-out infinite alternate;
+  z-index: -1;
+}
+
+.space-backdrop::before,
+.space-backdrop::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 1px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.86), rgba(244,205,121,0.36), transparent);
+  box-shadow: 0 0 16px rgba(157,196,255,0.30);
+  opacity: 0;
+  transform: rotate(-24deg);
+  animation: shootingStar 10s ease-in-out infinite;
+}
+
+.space-backdrop::before {
+  left: 12%;
+  top: 18%;
+}
+
+.space-backdrop::after {
+  left: 58%;
+  top: 34%;
+  animation-delay: -5s;
+  animation-duration: 13s;
+}
+
+.stars-layer-one {
+  opacity: 0.42;
+  animation: starsBlink 4s ease-in-out infinite alternate, starDrift 46s linear infinite;
+}
+
+.stars-layer-two {
+  opacity: 0.30;
+  animation: starsBlinkSoft 6s ease-in-out infinite alternate, starDrift 62s linear infinite;
+}
+
+.stars-layer-three {
+  opacity: 0.22;
+  animation: starsBlinkTiny 8s ease-in-out infinite alternate, starDrift 82s linear infinite;
+}
+
+.space-drift-planet {
+  opacity: 0.72;
+  box-shadow:
+    0 0 28px rgba(157,196,255,0.22),
+    0 0 54px rgba(244,205,121,0.07),
+    inset 0 1px 0 rgba(255,255,255,0.46);
+}
+
+body.space-theme .home-space-sun {
+  box-shadow:
+    0 0 54px rgba(244,205,121,0.74),
+    0 0 138px rgba(244,205,121,0.32),
+    0 0 220px rgba(244,205,121,0.12);
+}
+
+body.space-theme .home-space-orbit {
+  border-color: rgba(203,219,245,0.24);
+}
+
+body.space-theme .home-space-planet {
+  filter: saturate(1.1) brightness(1.06);
+  box-shadow:
+    0 0 18px rgba(255,255,255,0.20),
+    0 0 28px rgba(157,196,255,0.12),
+    inset 0 1px 0 rgba(255,255,255,0.48);
+}
+
+.space-asteroid {
+  opacity: 0.84;
+  background:
+    radial-gradient(circle at 28% 28%, rgba(255,255,255,0.38), transparent 18%),
+    linear-gradient(135deg, #ead8b4, #9b856c 58%, #4f4a52);
+  box-shadow:
+    0 0 18px rgba(244,205,121,0.20),
+    0 0 34px rgba(157,196,255,0.10),
+    inset 0 1px 0 rgba(255,255,255,0.44);
+}
+
+body.space-theme .home-brand-icon,
+body.space-theme .public-brand-icon,
+body.space-theme .member-brand-icon,
+body.space-theme .admin-brand-icon,
+body.space-theme .login-icon,
+body.space-theme .register-icon,
+body.space-theme .footer-icon {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.035)),
+    #101d33 !important;
+  color: #f4cd79 !important;
+  border: 1px solid rgba(244,205,121,0.34) !important;
+  box-shadow:
+    0 14px 34px rgba(0,0,0,0.34),
+    0 0 28px rgba(244,205,121,0.13) !important;
+}
+
+body.space-theme .member-empty-icon,
+body.space-theme .borrowed-empty-icon,
+body.space-theme .admin-empty-state > div,
+body.space-theme .activity-empty-icon,
+body.space-theme .stat-icon,
+body.space-theme .quick-icon,
+body.space-theme .admin-quick-icon,
+body.space-theme .admin-stat-icon,
+body.space-theme .monitoring-icon,
+body.space-theme .monitoring-pulse {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04)),
+    rgba(17, 32, 55, 0.92) !important;
+  color: #f4cd79 !important;
+  border: 1px solid rgba(244,205,121,0.28) !important;
+}
+
+body.space-theme .top-rated-card,
+body.space-theme .activity-summary,
+body.space-theme .activity-tabs button,
+body.space-theme .activity-empty {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.035)),
+    rgba(12, 24, 43, 0.84) !important;
+  border: 1px solid rgba(203,219,245,0.18) !important;
+  color: var(--color-text-primary) !important;
+  box-shadow:
+    0 20px 58px rgba(0,0,0,0.34),
+    inset 0 1px 0 rgba(255,255,255,0.08) !important;
+  backdrop-filter: blur(18px);
+}
+
+body.space-theme .top-rated-card:hover,
+body.space-theme .activity-tabs button:hover,
+body.space-theme .activity-tabs button.active {
+  transform: translateY(-3px);
+  border-color: rgba(244,205,121,0.42) !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.045)),
+    rgba(12, 24, 43, 0.9) !important;
+  box-shadow:
+    0 26px 72px rgba(0,0,0,0.42),
+    0 0 34px rgba(244,205,121,0.08),
+    inset 0 1px 0 rgba(255,255,255,0.1) !important;
+}
+
+body.space-theme .top-rated-rank {
+  color: rgba(244,205,121,0.22) !important;
+}
+
+body.space-theme .top-rated-cover {
+  background:
+    linear-gradient(90deg, rgba(244,205,121,0.34) 0 7px, transparent 7px),
+    linear-gradient(145deg, #15243c, #0b1426) !important;
+  color: #f4cd79 !important;
+  border: 1px solid rgba(244,205,121,0.24) !important;
+  border-radius: 10px !important;
+}
+
+body.space-theme .top-rated-label,
+body.space-theme .activity-tabs button span {
+  color: #f8d88f !important;
+}
+
+body.space-theme .activity-tabs button span {
+  background: rgba(244,205,121,0.14) !important;
+  border: 1px solid rgba(244,205,121,0.22);
+}
+
+body.space-theme .activity-summary span {
+  color: var(--color-text-muted) !important;
+}
+
+body.space-theme .activity-summary strong,
+body.space-theme .top-rated-info h3 {
+  color: #fff7e8 !important;
+}
+
+body.space-theme .btn-primary,
+body.space-theme .login-submit,
+body.space-theme .register-submit,
+body.space-theme .dashboard-hero-action,
+body.space-theme .admin-hero-action,
+body.space-theme .admin-library-button,
+body.space-theme .search-btn {
+  background: linear-gradient(135deg, #f6d88f, #d6a94d) !important;
+  color: #07111f !important;
+  box-shadow:
+    0 16px 42px rgba(244,205,121,0.24),
+    inset 0 1px 0 rgba(255,255,255,0.38) !important;
+}
+
+body.space-theme .btn-primary:hover,
+body.space-theme .login-submit:hover,
+body.space-theme .register-submit:hover,
+body.space-theme .search-btn:hover,
+body.space-theme .admin-library-button.active {
+  background: linear-gradient(135deg, #ffe7a8, #deb45b) !important;
+  color: #07111f !important;
+  border-color: rgba(244,205,121,0.42) !important;
+}
+
+@keyframes shootingStar {
+  0%, 64% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-24deg);
+  }
+
+  70% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(46vw, 22vh, 0) rotate(-24deg);
+  }
+}
+
+@keyframes nebulaBreathe {
+  from {
+    opacity: 0.56;
+    transform: scale(0.96) rotate(0deg);
+  }
+
+  to {
+    opacity: 0.86;
+    transform: scale(1.04) rotate(3deg);
+  }
+}
+
+@keyframes starsBlinkSoft {
+  from {
+    opacity: 0.18;
+  }
+
+  to {
+    opacity: 0.44;
+  }
+}
+
+@keyframes starsBlinkTiny {
+  from {
+    opacity: 0.12;
+  }
+
+  to {
+    opacity: 0.30;
+  }
+}
+
+@media (max-width: 700px) {
+  .space-backdrop::before,
+  .space-backdrop::after {
+    width: 110px;
+  }
+
+  body.space-theme .home-space-system::before {
+    inset: 4%;
+    filter: blur(18px);
+  }
+}
+
