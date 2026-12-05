@@ -37,7 +37,11 @@ The project demonstrates:
 
 ## <h2 id="demo">🎬 Demo</h2>
 
-[▶ Watch the demo video](video.mp4)
+
+
+https://github.com/user-attachments/assets/ac57bbec-1e1b-40f8-8a22-0e8488fcfd80
+
+
 
 ---
 
