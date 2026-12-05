@@ -7,6 +7,7 @@ A full-stack **Online Library Management System** developed as a **4th Semester 
 ## 📌 Table of Contents
 
 * <a href="#overview">Overview</a>
+* <a href="#demo">Demo</a>
 * <a href="#features">Features</a>
 * <a href="#database-design">Database Design</a>
 * <a href="#folder-structure">Folder Structure</a>
@@ -31,6 +32,12 @@ The project demonstrates:
 * Authentication and authorization
 * Full-stack application development
 * Responsive UI design
+
+---
+
+## <h2 id="demo">🎬 Demo</h2>
+
+[▶ Watch the demo video](video.mp4)
 
 ---
 
